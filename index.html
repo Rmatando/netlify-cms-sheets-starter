@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon Site — Actus + Contact</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <meta name="robots" content="index,follow"/>
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <img src="/assets/logo.svg" alt="Logo" class="logo"/>
+      <h1>Mon Site</h1>
+    </div>
+    <nav>
+      <a href="#actus">Actualités</a>
+      <a href="#contact">Contact</a>
+      <a href="/admin/" class="admin">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Bienvenue 👋</h2>
+      <p>Site statique hébergé sur Netlify, admin via Netlify CMS, formulaires Netlify + sauvegarde dans Google Sheets.</p>
+    </section>
+
+    <section id="actus" class="actus">
+      <h3>Actualités</h3>
+      <div id="news-list" class="grid"></div>
+      <template id="news-card-tpl">
+        <article class="card">
+          <h4 class="title"></h4>
+          <p class="meta"></p>
+          <p class="body"></p>
+        </article>
+      </template>
+    </section>
+
+    <section id="contact" class="contact">
+      <h3>Contact</h3>
+      <!-- Netlify Forms: static capture -->
+      <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <!-- Required hidden input for Netlify Forms -->
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>Ne pas remplir: <input name="bot-field" /></label>
+        </p>
+        <div class="field">
+          <label>Nom</label>
+          <input required name="name" type="text" placeholder="Votre nom" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input required name="email" type="email" placeholder="vous@mail.com" />
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea required name="message" rows="5" placeholder="Votre message..."></textarea>
+        </div>
+        <button type="submit">Envoyer</button>
+        <p id="contact-status" class="status" aria-live="polite"></p>
+      </form>
+      <p class="muted">Astuce : Netlify Forms enregistrera chaque soumission et peut envoyer des notifications. En plus, on envoie vers Google Sheets ci‑dessous.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> Mon Site — Propulsé par Netlify & Netlify CMS</small>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

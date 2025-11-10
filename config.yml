@@ -1,0 +1,39 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets"
+public_folder: "/assets"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "actus"
+    label: "Actualités"
+    label_singular: "Actu"
+    description: "Publier les actualités du site"
+    format: "json"
+    extension: "json"
+    files:
+      - name: "news"
+        label: "Liste des actus"
+        file: "data/news.json"
+        fields:
+          - label: "Articles"
+            name: "items"
+            widget: list
+            allow_add: true
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+              - { label: Contenu, name: body, widget: text }
+
+  - name: "site"
+    label: "Paramètres site"
+    files:
+      - name: "infos"
+        label: "Infos générales"
+        file: "data/site.json"
+        fields:
+          - { label: "Nom du site", name: sitename, widget: string, default: "Mon Site" }
+          - { label: "Slogan", name: tagline, widget: string, default: "Actus + Contact" }
